@@ -1,27 +1,66 @@
 
-/* Дополнительные стили для приложения */
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f5f7ff;
-  color: #333;
+@import "tailwindcss";
+
+@theme {
+    --background: #ffffff;
+    --foreground: #333333;
+
+    --muted: #f0f0f0;
+    --muted-foreground: #737373;
+
+    --popover: #ffffff;
+    --popover-foreground: #333333;
+
+    --border: #e0e0e0;
+    --input: #e0e0e0;
+
+    --card: #ffffff;
+    --card-foreground: #333333;
+
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+
+    --secondary: #f3f4f6;
+    --secondary-foreground: #333333;
+
+    --accent: #f3f4f6;
+    --accent-foreground: #333333;
+
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+
+    --ring: #9ca3af;
+
+    --radius: 0.5rem;
 }
 
-/* Адаптивность для мобильных устройств */
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .grid-cols-2 {
-    grid-template-columns: 1fr;
-  }
-  
-  .text-4xl {
-    font-size: 2rem;
-  }
-  
-  .text-2xl {
-    font-size: 1.5rem;
-  }
+/*
+  Use `@source` to control which files and directories Tailwind CSS searches for classes.
+  By default, Tailwind CSS will search your entire project.
+*/
+@source '../**/*.jsx';
+
+/*
+  Use `@plugin` to add support for Tailwind CSS plugins.
+*/
+@plugin "tailwindcss-animate";
+
+/*
+  Custom CSS can be added after the Tailwind CSS directives.
+*/
+@layer base {
+    * {
+        border-color: var(--border);
+    }
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
 }
